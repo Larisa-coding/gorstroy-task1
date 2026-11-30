@@ -4,13 +4,6 @@
   padding: 32px 0 56px;
 }
 
-.loading {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  color: var(--ink-soft);
-}
-
 .notice {
   display: flex;
   flex-wrap: wrap;

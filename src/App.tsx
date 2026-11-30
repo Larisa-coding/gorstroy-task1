@@ -16,7 +16,7 @@ type FormState = { mode: 'create' } | { mode: 'edit'; task: Task } | null
 type ConfirmState = { type: 'delete'; task: Task } | { type: 'delete-all' } | null
 
 const App = () => {
-  const { tasks, ready, notice, dismissNotice, add, update, changeStatus, remove, clearAll } = useTasks()
+  const { tasks, notice, dismissNotice, add, update, changeStatus, remove, clearAll } = useTasks()
   const today = useToday()
   const [assignee, setAssignee] = useState(ALL_ASSIGNEES)
   const [status, setStatus] = useState<StatusFilter>('all')
@@ -82,14 +82,6 @@ const App = () => {
       pushToast('Все задачи удалены')
     }
     setConfirm(null)
-  }
-
-  if (!ready) {
-    return (
-      <main className={styles.loading} aria-live="polite">
-        Загрузка задач…
-      </main>
-    )
   }
 
   return (

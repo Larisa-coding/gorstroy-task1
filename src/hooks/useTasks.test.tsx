@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { act, renderHook, waitFor } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { STORAGE_KEY } from '../services/storage'
 import type { Task } from '../types/task'
@@ -21,19 +21,17 @@ describe('useTasks', () => {
     localStorage.clear()
   })
 
-  it('seeds when the key is missing and survives a strict remount', async () => {
+  it('seeds when the key is missing and survives a strict remount', () => {
     const { result } = renderHook(() => useTasks(), {
       wrapper: ({ children }) => <StrictMode>{children}</StrictMode>,
     })
-    await waitFor(() => expect(result.current.ready).toBe(true))
     expect(result.current.tasks).toHaveLength(8)
     expect(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')).toHaveLength(8)
   })
 
-  it('does not reseed an existing empty array, including after refresh', async () => {
+  it('does not reseed an existing empty array, including after refresh', () => {
     localStorage.setItem(STORAGE_KEY, '[]')
     const first = renderHook(() => useTasks())
-    await waitFor(() => expect(first.result.current.ready).toBe(true))
     expect(first.result.current.tasks).toEqual([])
 
     act(() => first.result.current.clearAll())
@@ -41,15 +39,13 @@ describe('useTasks', () => {
     first.unmount()
 
     const second = renderHook(() => useTasks())
-    await waitFor(() => expect(second.result.current.ready).toBe(true))
     expect(second.result.current.tasks).toEqual([])
     expect(localStorage.getItem(STORAGE_KEY)).toBe('[]')
   })
 
-  it('edits the same id, changes status and deletes without creating tasks', async () => {
+  it('edits the same id, changes status and deletes without creating tasks', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([task(), task({ id: 'task-2', title: 'Вторая' })]))
     const { result } = renderHook(() => useTasks())
-    await waitFor(() => expect(result.current.ready).toBe(true))
 
     act(() => {
       result.current.update('task-1', {
@@ -81,10 +77,9 @@ describe('useTasks', () => {
     expect(stored[0]?.status).toBe('completed')
   })
 
-  it('shows an empty list for corrupt JSON and does not throw', async () => {
+  it('shows an empty list for corrupt JSON and does not throw', () => {
     localStorage.setItem(STORAGE_KEY, '{bad')
     const { result } = renderHook(() => useTasks())
-    await waitFor(() => expect(result.current.ready).toBe(true))
     expect(result.current.tasks).toEqual([])
     expect(result.current.notice).toMatch(/повреждены/)
     expect(localStorage.getItem(STORAGE_KEY)).toBe('{bad')

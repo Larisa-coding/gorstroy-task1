@@ -9,7 +9,7 @@ export const createId = (): string => {
   return `task-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }
 
-export const normalizeDraft = (draft: TaskDraft): TaskDraft & { description: string } => ({
+const normalizeDraft = (draft: TaskDraft): TaskDraft & { description: string } => ({
   title: draft.title.trim(),
   assignee: draft.assignee.trim(),
   dueDate: draft.dueDate.trim(),
@@ -76,7 +76,7 @@ export const validateTaskDraft = (draft: TaskDraft): TaskFieldErrors => {
 
 export const hasErrors = (errors: TaskFieldErrors): boolean => Object.values(errors).some(Boolean)
 
-export const createTask = (draft: TaskDraft, id: string, nowIso: string): Task =>
+const createTask = (draft: TaskDraft, id: string, nowIso: string): Task =>
   taskFromDraft({ id, createdAt: nowIso, updatedAt: nowIso }, draft)
 
 export const addTask = (tasks: readonly Task[], draft: TaskDraft, id: string, nowIso: string): Task[] => [

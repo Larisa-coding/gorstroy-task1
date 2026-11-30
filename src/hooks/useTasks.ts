@@ -51,5 +51,5 @@ export const useTasks = () => {
     setNotice(null)
   }, [])
 
-  return { tasks, ready: true, notice, dismissNotice, add, update, changeStatus, remove, clearAll }
+  return { tasks, notice, dismissNotice, add, update, changeStatus, remove, clearAll }
 }

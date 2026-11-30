@@ -1,5 +1,4 @@
-import type { Task, TaskStatus } from '../types/task'
-import { isTaskStatus } from '../types/task'
+import { isTaskStatus, type Task, type TaskStatus } from '../types/task'
 import { isValidISODate } from '../utils/dates'
 import { createDemoTasks } from '../utils/taskHelpers'
 
@@ -14,7 +13,7 @@ export interface KeyValueStorage {
   setItem: (key: string, value: string) => void
 }
 
-export interface LoadedTasks {
+interface LoadedTasks {
   tasks: Task[]
   seeded: boolean
   notice: string | null
