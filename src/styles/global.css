@@ -74,15 +74,6 @@ h2 {
   font-family: var(--font-display);
 }
 
-a {
-  color: var(--link);
-  text-underline-offset: 3px;
-}
-
-a:hover {
-  color: var(--accent-strong);
-}
-
 #root {
   min-height: 100vh;
 }
