@@ -5,7 +5,7 @@
   gap: 8px;
   min-height: 42px;
   padding: 0 16px;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid transparent;
   background: transparent;
   line-height: 1;
@@ -53,22 +53,17 @@
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-soft);
+  border-radius: 0;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
 }
 
-.iconBtn:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-  background: var(--surface-muted);
-}
-
+.iconBtn:hover,
 .iconBtnDanger:hover {
-  color: var(--overdue-ink);
-  background: var(--overdue-bg);
-  border-color: var(--overdue-line);
+  color: #fff;
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .field {
@@ -93,7 +88,7 @@
   width: 100%;
   min-height: 42px;
   padding: 8px 12px;
-  border-radius: 12px;
+  border-radius: 0;
   border: 1px solid var(--line-strong);
   background: #fff;
 }

@@ -16,7 +16,7 @@
   padding: 18px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 0;
   box-shadow: 0 24px 60px rgba(11, 55, 92, 0.18);
   animation: pop 180ms ease;
 }
