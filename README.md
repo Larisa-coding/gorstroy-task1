@@ -15,7 +15,16 @@ https://github.com/Larisa-coding/gorstroy-task1
 
 ## CSS
 
-CSS Modules и `global.css`. Цвета с gorstroy38.ru: фон `#f1f3f4`, текст `#0b375c`, акцент `#0b375c`, рамки `#d2e5f5` и `#9fbed6`. Manrope — интерфейс, есть кириллица. Onest — заголовки. Оба под SIL OFL. `border-radius: 0`.
+CSS Modules и global.css.
+
+Фон: #f1f3f4  
+Текст: #0b375c  
+Акцент: #0b375c  
+Рамки: #d2e5f5, #9fbed6
+
+Шрифты: Manrope, Onest
+
+Скругления: нет
 
 ## Что делает приложение
 
