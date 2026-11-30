@@ -1,4 +1,4 @@
-import { CalendarDays, Pencil, Trash2, UserRound } from 'lucide-react'
+import { Calendar, SquarePen, SquareUser, Trash2 } from 'lucide-react'
 import type { Task, TaskStatus } from '../types/task'
 import { formatRuDate, isOverdue } from '../utils/dates'
 import { cx } from '../utils/cx'
@@ -37,11 +37,11 @@ export const TaskCard = ({ task, today, onEdit, onDelete, onStatusChange }: Task
         {overdue ? <OverdueBadge /> : null}
       </div>
       <p className={styles.meta}>
-        <UserRound size={15} aria-hidden="true" />
+        <SquareUser size={15} strokeWidth={1.5} aria-hidden="true" />
         <span>{task.assignee}</span>
       </p>
       <p className={cx(styles.meta, overdue && styles.dueOverdue)}>
-        <CalendarDays size={15} aria-hidden="true" />
+        <Calendar size={15} strokeWidth={1.5} aria-hidden="true" />
         <span>{formatRuDate(task.dueDate)}</span>
         {overdue ? <span className={styles.hint}>срок прошёл</span> : null}
         {dueToday && !overdue ? <span className={styles.hint}>сегодня</span> : null}
@@ -50,7 +50,7 @@ export const TaskCard = ({ task, today, onEdit, onDelete, onStatusChange }: Task
         <StatusSelect status={task.status} label={`Статус задачи ${task.title}`} onChange={handleStatusChange} />
         <div className={styles.actions}>
           <button type="button" className={controls.iconBtn} aria-label={`Редактировать задачу ${task.title}`} onClick={handleEdit}>
-            <Pencil size={16} aria-hidden="true" />
+            <SquarePen size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -58,7 +58,7 @@ export const TaskCard = ({ task, today, onEdit, onDelete, onStatusChange }: Task
             aria-label={`Удалить задачу ${task.title}`}
             onClick={handleDelete}
           >
-            <Trash2 size={16} aria-hidden="true" />
+            <Trash2 size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       </div>

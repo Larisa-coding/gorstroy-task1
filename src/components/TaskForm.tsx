@@ -114,7 +114,7 @@ export const TaskForm = ({ mode, initial, employees, onCancel, onSubmit }: TaskF
             </p>
           </div>
           <button type="button" className={controls.iconBtn} aria-label="Закрыть" onClick={onCancel}>
-            <X size={16} aria-hidden="true" />
+            <X size={16} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 

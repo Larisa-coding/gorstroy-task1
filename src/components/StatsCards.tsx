@@ -1,4 +1,4 @@
-import { AlarmClock, CircleDot, ListTodo, LoaderCircle } from 'lucide-react'
+import { Rows3, Square, SquareArrowRight, TriangleAlert } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { isStatusFilter, type StatusFilter, type TaskStats } from '../types/task'
 import { cx } from '../utils/cx'
@@ -12,10 +12,10 @@ interface StatsCardsProps {
 }
 
 const cards = [
-  { key: 'total', label: 'Всего задач', filter: 'all', icon: ListTodo, tone: 'neutral' },
-  { key: 'newCount', label: 'Новые', filter: 'new', icon: CircleDot, tone: 'neutral' },
-  { key: 'inProgress', label: 'В работе', filter: 'in_progress', icon: LoaderCircle, tone: 'progress' },
-  { key: 'overdue', label: 'Просрочено', filter: 'overdue', icon: AlarmClock, tone: 'overdue' },
+  { key: 'total', label: 'Всего задач', filter: 'all', icon: Rows3, tone: 'neutral' },
+  { key: 'newCount', label: 'Новые', filter: 'new', icon: Square, tone: 'neutral' },
+  { key: 'inProgress', label: 'В работе', filter: 'in_progress', icon: SquareArrowRight, tone: 'progress' },
+  { key: 'overdue', label: 'Просрочено', filter: 'overdue', icon: TriangleAlert, tone: 'overdue' },
 ] as const
 
 export const StatsCards = ({ stats, status, onStatusChange }: StatsCardsProps) => {
@@ -42,7 +42,7 @@ export const StatsCards = ({ stats, status, onStatusChange }: StatsCardsProps) =
             onClick={handleCardClick}
           >
             <span className={cx(styles.icon, styles[card.tone])}>
-              <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+              <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
             </span>
             <span className={styles.value} data-testid={`stat-${card.key}`}>
               {value}

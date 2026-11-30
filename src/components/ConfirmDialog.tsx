@@ -29,7 +29,7 @@ export const ConfirmDialog = ({ title, message, detail, confirmLabel, onCancel, 
         aria-describedby={messageId}
       >
         <div className={styles.icon} aria-hidden="true">
-          <AlertTriangle size={18} />
+          <AlertTriangle size={18} strokeWidth={1.5} />
         </div>
         <h2 id={titleId} className={styles.heading}>
           {title}

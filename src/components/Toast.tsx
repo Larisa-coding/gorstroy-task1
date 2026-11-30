@@ -20,7 +20,7 @@ export const ToastViewport = ({ toasts, onDismiss }: ToastProps) => {
         <div key={toast.id} className={styles.toast} role="status">
           <span>{toast.text}</span>
           <button type="button" className={styles.close} aria-label="Закрыть уведомление" onClick={() => onDismiss(toast.id)}>
-            <X size={14} aria-hidden="true" />
+            <X size={14} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
       ))}

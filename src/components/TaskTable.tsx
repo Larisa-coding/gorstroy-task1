@@ -1,4 +1,4 @@
-import { Pencil, Trash2 } from 'lucide-react'
+import { SquarePen, Trash2 } from 'lucide-react'
 import type { Task, TaskStatus } from '../types/task'
 import { formatRuDate, isOverdue } from '../utils/dates'
 import { cx } from '../utils/cx'
@@ -69,7 +69,7 @@ export const TaskTable = ({ tasks, today, onEdit, onDelete, onStatusChange }: Ta
                     aria-label={`Редактировать задачу ${task.title}`}
                     onClick={() => onEdit(task)}
                   >
-                    <Pencil size={16} aria-hidden="true" />
+                    <SquarePen size={16} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -77,7 +77,7 @@ export const TaskTable = ({ tasks, today, onEdit, onDelete, onStatusChange }: Ta
                     aria-label={`Удалить задачу ${task.title}`}
                     onClick={() => onDelete(task)}
                   >
-                    <Trash2 size={16} aria-hidden="true" />
+                    <Trash2 size={16} strokeWidth={1.5} aria-hidden="true" />
                   </button>
                 </div>
               </td>

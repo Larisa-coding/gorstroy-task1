@@ -28,8 +28,8 @@
 - React 19 и TypeScript
 - Vite
 - CSS Modules и `src/styles/global.css`
-- Иконки Lucide React
-- Шрифт Inter из пакета `@fontsource-variable/inter` (без запроса к CDN при работе)
+- Иконки Lucide React, обводка 1.5
+- Шрифты Fustat и Onest, лицензия SIL Open Font License 1.1, пакеты `@fontsource-variable` (без запроса к CDN). Fustat стоит на роли NTSomic: интерфейс и текст. Onest стоит на роли G8: заголовки. У Fustat нет кириллицы, русские буквы берутся из Onest
 - LocalStorage
 - Vitest, React Testing Library, oxlint
 

@@ -32,14 +32,14 @@ export const StatusSelect = ({ status, label, onChange }: StatusSelectProps) => 
           </option>
         ))}
       </select>
-      <ChevronDown className={styles.chevron} size={14} aria-hidden="true" />
+      <ChevronDown className={styles.chevron} size={14} strokeWidth={1.5} aria-hidden="true" />
     </div>
   )
 }
 
 export const OverdueBadge = () => (
   <span className={styles.badge}>
-    <AlertTriangle size={13} strokeWidth={1.75} aria-hidden="true" />
+    <AlertTriangle size={13} strokeWidth={1.5} aria-hidden="true" />
     Просрочено
   </span>
 )

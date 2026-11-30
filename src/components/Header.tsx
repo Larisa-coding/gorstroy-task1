@@ -1,4 +1,4 @@
-import { ClipboardList, HardDrive } from 'lucide-react'
+import { HardDrive, Rows3 } from 'lucide-react'
 import controls from '../styles/controls.module.css'
 import styles from './Header.module.css'
 
@@ -13,13 +13,13 @@ export const Header = ({ onAdd }: HeaderProps) => {
     <header className={styles.header}>
       <div className={styles.brand}>
         <div className={styles.mark} aria-hidden="true">
-          <ClipboardList size={22} strokeWidth={1.75} />
+          <Rows3 size={22} strokeWidth={1.5} />
         </div>
         <div>
           <h1 className={styles.title}>Задачи сотрудников</h1>
           <p className={styles.subtitle}>Управление задачами и контроль сроков</p>
           <p className={styles.note}>
-            <HardDrive size={14} strokeWidth={1.75} aria-hidden="true" />
+            <HardDrive size={14} strokeWidth={1.5} aria-hidden="true" />
             Данные сохраняются в этом браузере
           </p>
         </div>
