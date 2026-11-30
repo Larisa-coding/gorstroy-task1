@@ -1,7 +1,6 @@
-import type { ChangeEvent, MouseEvent } from 'react'
-import { ALL_ASSIGNEES, STATUS_FILTERS, isStatusFilter, type StatusFilter } from '../types/task'
+import type { ChangeEvent } from 'react'
+import { ALL_ASSIGNEES, type StatusFilter } from '../types/task'
 import { formatFoundCount } from '../utils/taskHelpers'
-import { cx } from '../utils/cx'
 import controls from '../styles/controls.module.css'
 import styles from './TaskFilters.module.css'
 
@@ -11,7 +10,6 @@ interface TaskFiltersProps {
   status: StatusFilter
   foundCount: number
   onAssigneeChange: (assignee: string) => void
-  onStatusChange: (status: StatusFilter) => void
   onReset: () => void
 }
 
@@ -21,7 +19,6 @@ export const TaskFilters = ({
   status,
   foundCount,
   onAssigneeChange,
-  onStatusChange,
   onReset,
 }: TaskFiltersProps) => {
   const options = assignee !== ALL_ASSIGNEES && !assignees.includes(assignee) ? [assignee, ...assignees] : assignees
@@ -29,11 +26,6 @@ export const TaskFilters = ({
 
   const handleAssigneeChange = (event: ChangeEvent<HTMLSelectElement>) => {
     onAssigneeChange(event.target.value)
-  }
-
-  const handleStatusClick = (event: MouseEvent<HTMLButtonElement>) => {
-    const value = event.currentTarget.dataset.status ?? ''
-    if (isStatusFilter(value)) onStatusChange(value)
   }
 
   const handleReset = () => onReset()
@@ -56,21 +48,6 @@ export const TaskFilters = ({
           ))}
         </select>
       </label>
-
-      <div className={styles.segment} role="group" aria-label="Фильтр по статусу">
-        {STATUS_FILTERS.map((item) => (
-          <button
-            key={item.value}
-            type="button"
-            className={cx(styles.chip, status === item.value && styles.chipActive)}
-            aria-pressed={status === item.value}
-            data-status={item.value}
-            onClick={handleStatusClick}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
 
       <div className={styles.meta}>
         <p className={styles.count} aria-live="polite">

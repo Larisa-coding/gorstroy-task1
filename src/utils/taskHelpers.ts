@@ -1,5 +1,5 @@
 import type { StatusFilter, Task, TaskDraft, TaskFieldErrors, TaskStats, TaskStatus } from '../types/task'
-import { isTaskStatus } from '../types/task'
+import { DESCRIPTION_MAX_LENGTH, isTaskStatus } from '../types/task'
 import { addDaysLocal, isOverdue, isValidISODate, todayLocalISO } from './dates'
 
 export const createId = (): string => {
@@ -9,12 +9,33 @@ export const createId = (): string => {
   return `task-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }
 
-export const normalizeDraft = (draft: TaskDraft): TaskDraft => ({
+export const normalizeDraft = (draft: TaskDraft): TaskDraft & { description: string } => ({
   title: draft.title.trim(),
   assignee: draft.assignee.trim(),
   dueDate: draft.dueDate.trim(),
   status: draft.status,
+  description: (draft.description ?? '').trim(),
 })
+
+export const nextStatusFilter = (current: StatusFilter, selected: StatusFilter): StatusFilter => {
+  if (selected === 'all' || current === selected) return 'all'
+  return selected
+}
+
+const taskFromDraft = (base: Pick<Task, 'id' | 'createdAt' | 'updatedAt'>, draft: TaskDraft): Task => {
+  const normalized = normalizeDraft(draft)
+  const task: Task = {
+    id: base.id,
+    title: normalized.title,
+    assignee: normalized.assignee,
+    dueDate: normalized.dueDate,
+    status: normalized.status,
+    createdAt: base.createdAt,
+    updatedAt: base.updatedAt,
+  }
+  if (normalized.description) task.description = normalized.description
+  return task
+}
 
 export const validateTaskDraft = (draft: TaskDraft): TaskFieldErrors => {
   const errors: TaskFieldErrors = {}
@@ -46,43 +67,28 @@ export const validateTaskDraft = (draft: TaskDraft): TaskFieldErrors => {
     errors.status = 'Выберите статус'
   }
 
+  if ((draft.description ?? '').trim().length > DESCRIPTION_MAX_LENGTH) {
+    errors.description = 'Описание не длиннее 1000 символов'
+  }
+
   return errors
 }
 
 export const hasErrors = (errors: TaskFieldErrors): boolean => Object.values(errors).some(Boolean)
 
-export const createTask = (draft: TaskDraft, id: string, nowIso: string): Task => {
-  const normalized = normalizeDraft(draft)
-  return {
-    id,
-    title: normalized.title,
-    assignee: normalized.assignee,
-    dueDate: normalized.dueDate,
-    status: normalized.status,
-    createdAt: nowIso,
-    updatedAt: nowIso,
-  }
-}
+export const createTask = (draft: TaskDraft, id: string, nowIso: string): Task =>
+  taskFromDraft({ id, createdAt: nowIso, updatedAt: nowIso }, draft)
 
 export const addTask = (tasks: readonly Task[], draft: TaskDraft, id: string, nowIso: string): Task[] => [
   ...tasks,
   createTask(draft, id, nowIso),
 ]
 
-export const replaceTask = (tasks: readonly Task[], id: string, draft: TaskDraft, nowIso: string): Task[] => {
-  const normalized = normalizeDraft(draft)
-  return tasks.map((task) => {
+export const replaceTask = (tasks: readonly Task[], id: string, draft: TaskDraft, nowIso: string): Task[] =>
+  tasks.map((task) => {
     if (task.id !== id) return task
-    return {
-      ...task,
-      title: normalized.title,
-      assignee: normalized.assignee,
-      dueDate: normalized.dueDate,
-      status: normalized.status,
-      updatedAt: nowIso,
-    }
+    return taskFromDraft({ id: task.id, createdAt: task.createdAt, updatedAt: nowIso }, draft)
   })
-}
 
 export const replaceStatus = (
   tasks: readonly Task[],

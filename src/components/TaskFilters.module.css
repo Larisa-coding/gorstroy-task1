@@ -33,31 +33,6 @@
   color: var(--ink-soft);
 }
 
-.segment {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  flex: 2 1 320px;
-  min-width: 0;
-}
-
-.chip {
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface-muted);
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.chipActive {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
 .meta {
   display: flex;
   flex-wrap: wrap;

@@ -4,12 +4,15 @@ export type TaskStatus = (typeof TASK_STATUSES)[number]
 
 export type StatusFilter = 'all' | TaskStatus | 'overdue'
 
+export const DESCRIPTION_MAX_LENGTH = 1000
+
 export interface Task {
   id: string
   title: string
   assignee: string
   dueDate: string
   status: TaskStatus
+  description?: string
   createdAt: string
   updatedAt: string
 }
@@ -19,6 +22,7 @@ export interface TaskDraft {
   assignee: string
   dueDate: string
   status: TaskStatus
+  description?: string
 }
 
 export interface TaskFieldErrors {
@@ -26,6 +30,7 @@ export interface TaskFieldErrors {
   assignee?: string
   dueDate?: string
   status?: string
+  description?: string
 }
 
 export interface TaskStats {
@@ -40,14 +45,6 @@ export const STATUS_LABELS: Record<TaskStatus, string> = {
   in_progress: 'В работе',
   completed: 'Выполнена',
 }
-
-export const STATUS_FILTERS: Array<{ value: StatusFilter; label: string }> = [
-  { value: 'all', label: 'Все' },
-  { value: 'new', label: 'Новые' },
-  { value: 'in_progress', label: 'В работе' },
-  { value: 'completed', label: 'Выполненные' },
-  { value: 'overdue', label: 'Просроченные' },
-]
 
 export const ALL_ASSIGNEES = 'all'
 

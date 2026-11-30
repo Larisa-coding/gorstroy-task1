@@ -6,17 +6,39 @@
 }
 
 .card {
+  display: block;
+  width: 100%;
   min-width: 0;
   padding: 14px 16px 16px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+}
+
+.cardSelected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .cardOverdue {
   background: var(--overdue-bg);
   border-color: var(--overdue-line);
+}
+
+.cardOverdue.cardSelected {
+  background: var(--overdue-bg);
+  border-color: var(--overdue);
+  box-shadow: 0 0 0 1px var(--overdue);
 }
 
 .icon {
@@ -44,6 +66,7 @@
 }
 
 .value {
+  display: block;
   font-size: 1.7rem;
   font-weight: 620;
   letter-spacing: -0.04em;
@@ -52,6 +75,7 @@
 }
 
 .label {
+  display: block;
   margin-top: 6px;
   color: var(--ink-soft);
   font-size: 13px;

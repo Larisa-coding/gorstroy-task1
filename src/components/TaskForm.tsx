@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { STATUS_LABELS, TASK_STATUSES, isTaskStatus, type Task, type TaskDraft, type TaskFieldErrors, type TaskStatus } from '../types/task'
+import { DESCRIPTION_MAX_LENGTH, STATUS_LABELS, TASK_STATUSES, isTaskStatus, type Task, type TaskDraft, type TaskFieldErrors, type TaskStatus } from '../types/task'
 import { hasErrors, validateTaskDraft } from '../utils/taskHelpers'
 import { cx } from '../utils/cx'
 import { useDialog } from '../hooks/useDialog'
@@ -21,6 +21,7 @@ export const TaskForm = ({ mode, initial, employees, onCancel, onSubmit }: TaskF
   const submittingRef = useRef(false)
   const knownAssignee = initial ? employees.includes(initial.assignee) : false
   const [title, setTitle] = useState(initial?.title ?? '')
+  const [description, setDescription] = useState(initial?.description ?? '')
   const [dueDate, setDueDate] = useState(initial?.dueDate ?? '')
   const [status, setStatus] = useState<TaskStatus>(initial?.status ?? 'new')
   const [assigneeChoice, setAssigneeChoice] = useState(() => {
@@ -39,6 +40,11 @@ export const TaskForm = ({ mode, initial, employees, onCancel, onSubmit }: TaskF
   const handleTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
     setTitle(event.target.value)
     clearError('title')
+  }
+
+  const handleDescriptionChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+    setDescription(event.target.value)
+    clearError('description')
   }
 
   const handleDueChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -67,6 +73,7 @@ export const TaskForm = ({ mode, initial, employees, onCancel, onSubmit }: TaskF
 
     const draft: TaskDraft = {
       title,
+      description,
       assignee: assigneeChoice === '__new__' ? newAssignee : assigneeChoice,
       dueDate,
       status,
@@ -81,6 +88,7 @@ export const TaskForm = ({ mode, initial, employees, onCancel, onSubmit }: TaskF
     setSubmitting(true)
     onSubmit({
       title: draft.title.trim(),
+      description: (draft.description ?? '').trim(),
       assignee: draft.assignee.trim(),
       dueDate: draft.dueDate.trim(),
       status: draft.status,
@@ -130,6 +138,31 @@ export const TaskForm = ({ mode, initial, employees, onCancel, onSubmit }: TaskF
             {errors.title ? (
               <p id="task-title-error" className={controls.error} role="alert">
                 {errors.title}
+              </p>
+            ) : null}
+          </div>
+
+          <div className={controls.field}>
+            <label className={controls.label} htmlFor="task-description">
+              Описание
+            </label>
+            <textarea
+              id="task-description"
+              className={cx(controls.textarea, errors.description && controls.invalid)}
+              value={description}
+              onChange={handleDescriptionChange}
+              maxLength={DESCRIPTION_MAX_LENGTH}
+              rows={3}
+              aria-invalid={Boolean(errors.description)}
+              aria-describedby={errors.description ? 'task-description-error' : 'task-description-hint'}
+              placeholder="Необязательно"
+            />
+            <p id="task-description-hint" className={controls.hint}>
+              {description.trim().length}/{DESCRIPTION_MAX_LENGTH}
+            </p>
+            {errors.description ? (
+              <p id="task-description-error" className={controls.error} role="alert">
+                {errors.description}
               </p>
             ) : null}
           </div>

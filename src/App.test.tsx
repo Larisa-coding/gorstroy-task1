@@ -43,18 +43,37 @@ describe('App', () => {
     render(<App />)
     expect(await screen.findByText('Найдено: 8 задач')).toBeInTheDocument()
 
-    fireEvent.change(screen.getByLabelText('Фильтр по сотруднику'), { target: { value: 'Елена Кузнецова' } })
-    expect(screen.getByText('Найдено: 1 задача')).toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole('button', { name: 'Выполненные' }))
-    expect(screen.getByText('Найдено: 1 задача')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Все' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Выполненные' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Просроченные' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Всего задач/ })).toHaveAttribute('aria-pressed', 'true')
 
     fireEvent.change(screen.getByLabelText('Фильтр по сотруднику'), { target: { value: 'Анна Соколова' } })
+    expect(screen.getByText('Найдено: 2 задачи')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Новые/ }))
+    expect(screen.getByRole('button', { name: /Новые/ })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: /Всего задач/ })).toHaveAttribute('aria-pressed', 'false')
+    expect(screen.getByText('Найдено: 1 задача')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Новые/ }))
+    expect(screen.getByRole('button', { name: /Всего задач/ })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText('Найдено: 2 задачи')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /В работе/ }))
+    expect(screen.getByText('Найдено: 1 задача')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Всего задач/ }))
+    expect(screen.getByText('Найдено: 2 задачи')).toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('Фильтр по сотруднику'), { target: { value: 'Елена Кузнецова' } })
+    fireEvent.click(screen.getByRole('button', { name: /Просрочено/ }))
     expect(screen.getByText('Найдено: 0 задач')).toBeInTheDocument()
     expect(screen.getByText('Нет задач по выбранным фильтрам')).toBeInTheDocument()
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Сбросить фильтры' })[0] as HTMLElement)
     expect(screen.getByText('Найдено: 8 задач')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Всего задач/ })).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('changes status from the list, edits in place and deletes after confirmation', async () => {
@@ -107,6 +126,7 @@ describe('App', () => {
     expect(screen.getByText('Укажите срок')).toBeInTheDocument()
 
     fireEvent.change(screen.getByLabelText(/Название/), { target: { value: 'Собрать статус проекта' } })
+    fireEvent.change(screen.getByLabelText('Описание'), { target: { value: '  Кратко для команды  ' } })
     fireEvent.change(screen.getByLabelText(/Ответственный/), { target: { value: '__new__' } })
     fireEvent.change(screen.getByLabelText('Имя нового сотрудника'), { target: { value: 'Павел Ильин' } })
     fireEvent.change(screen.getByLabelText(/Срок/), { target: { value: '2026-12-15' } })
@@ -116,6 +136,9 @@ describe('App', () => {
     expect(screen.getByText('Задача добавлена')).toBeInTheDocument()
     expect(screen.getByTestId('stat-total')).toHaveTextContent('9')
     expect(screen.getByLabelText('Фильтр по сотруднику')).toHaveTextContent('Павел Ильин')
+    expect(screen.getAllByTestId('task-description').some((node) => node.textContent === 'Кратко для команды')).toBe(true)
+    const created = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as Task[]
+    expect(created.find((item) => item.title === 'Собрать статус проекта')?.description).toBe('Кратко для команды')
 
     fireEvent.change(screen.getByLabelText('Фильтр по сотруднику'), { target: { value: 'Павел Ильин' } })
     expect(screen.getByText('Найдено: 1 задача')).toBeInTheDocument()

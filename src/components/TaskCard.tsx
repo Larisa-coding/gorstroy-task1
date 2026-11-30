@@ -3,6 +3,7 @@ import type { Task, TaskStatus } from '../types/task'
 import { formatRuDate, isOverdue } from '../utils/dates'
 import { cx } from '../utils/cx'
 import controls from '../styles/controls.module.css'
+import { TaskDescription } from './TaskDescription'
 import { OverdueBadge, StatusSelect } from './TaskMeta'
 import styles from './TaskCard.module.css'
 
@@ -29,7 +30,10 @@ export const TaskCard = ({ task, today, onEdit, onDelete, onStatusChange }: Task
       data-overdue={overdue ? 'true' : 'false'}
     >
       <div className={styles.top}>
-        <p className={styles.title}>{task.title}</p>
+        <div className={styles.titleBlock}>
+          <p className={styles.title}>{task.title}</p>
+          <TaskDescription text={task.description} />
+        </div>
         {overdue ? <OverdueBadge /> : null}
       </div>
       <p className={styles.meta}>

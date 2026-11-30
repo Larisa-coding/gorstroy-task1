@@ -49,9 +49,34 @@ describe('TaskForm', () => {
     expect(onSubmit).toHaveBeenCalledTimes(1)
     expect(onSubmit).toHaveBeenCalledWith({
       title: 'Подготовить справку',
+      description: '',
       assignee: 'Ольга Новикова',
       dueDate: '2026-12-01',
       status: 'in_progress',
+    })
+  })
+
+  it('keeps description optional, trims it, and rejects text over 1000 characters', () => {
+    const onSubmit = vi.fn()
+    render(<TaskForm mode="create" employees={employees} onSubmit={onSubmit} onCancel={vi.fn()} />)
+
+    fireEvent.change(screen.getByLabelText(/Название/), { target: { value: 'Подготовить справку' } })
+    fireEvent.change(screen.getByLabelText(/Ответственный/), { target: { value: 'Анна Соколова' } })
+    fireEvent.change(screen.getByLabelText(/Срок/), { target: { value: '2026-12-01' } })
+    fireEvent.change(screen.getByLabelText('Описание'), { target: { value: 'я'.repeat(1001) } })
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить задачу' }))
+
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(screen.getByText('Описание не длиннее 1000 символов')).toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('Описание'), { target: { value: '  Комментарий для смены  ' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Сохранить задачу' }))
+    expect(onSubmit).toHaveBeenCalledWith({
+      title: 'Подготовить справку',
+      description: 'Комментарий для смены',
+      assignee: 'Анна Соколова',
+      dueDate: '2026-12-01',
+      status: 'new',
     })
   })
 

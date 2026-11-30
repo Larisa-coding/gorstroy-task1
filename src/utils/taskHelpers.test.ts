@@ -7,6 +7,7 @@ import {
   createDemoTasks,
   filterTasks,
   formatFoundCount,
+  nextStatusFilter,
   replaceTask,
   sortTasks,
   validateTaskDraft,
@@ -44,6 +45,23 @@ describe('validateTaskDraft', () => {
     expect(validateTaskDraft(draft({ assignee: 'А' })).assignee).toBe('Имя сотрудника — не короче 2 символов')
     expect(validateTaskDraft(draft({ assignee: '' })).assignee).toBe('Укажите ответственного')
     expect(validateTaskDraft(draft({ title: '  Отчет  ' }))).toEqual({})
+    expect(validateTaskDraft(draft({ description: '   ' }))).toEqual({})
+    expect(validateTaskDraft(draft({ description: 'я'.repeat(1000) }))).toEqual({})
+    expect(validateTaskDraft(draft({ description: 'я'.repeat(1001) })).description).toBe(
+      'Описание не длиннее 1000 символов',
+    )
+  })
+})
+
+describe('nextStatusFilter', () => {
+  it('selects a card, clears it on a second click, and treats the total card as all', () => {
+    expect(nextStatusFilter('all', 'new')).toBe('new')
+    expect(nextStatusFilter('new', 'new')).toBe('all')
+    expect(nextStatusFilter('new', 'all')).toBe('all')
+    expect(nextStatusFilter('all', 'all')).toBe('all')
+    expect(nextStatusFilter('in_progress', 'overdue')).toBe('overdue')
+    expect(nextStatusFilter('overdue', 'overdue')).toBe('all')
+    expect(nextStatusFilter('completed', 'in_progress')).toBe('in_progress')
   })
 })
 
@@ -127,6 +145,23 @@ describe('task identity', () => {
     expect(next[0]?.title).toBe('Новое название')
     expect(next[0]?.createdAt).toBe(original.createdAt)
     expect(next[0]?.updatedAt).toBe('2026-06-02T00:00:00.000Z')
+    expect(next[0]?.description).toBeUndefined()
+  })
+
+  it('stores a trimmed description and drops it when the field is cleared', () => {
+    const original = task({ id: 'keep-me', description: 'Старый текст' })
+    const withText = replaceTask(
+      [original],
+      'keep-me',
+      draft({ description: '  Короткое описание  ' }),
+      '2026-06-02T00:00:00.000Z',
+    )
+    expect(withText[0]?.description).toBe('Короткое описание')
+    expect(withText[0]?.id).toBe('keep-me')
+
+    const cleared = replaceTask([withText[0] as Task], 'keep-me', draft({ description: '   ' }), '2026-06-03T00:00:00.000Z')
+    expect(cleared[0]?.description).toBeUndefined()
+    expect(Object.prototype.hasOwnProperty.call(cleared[0], 'description')).toBe(false)
   })
 
   it('appends a new task instead of replacing the list', () => {
@@ -160,6 +195,7 @@ describe('createDemoTasks', () => {
     expect(tasks.some((item) => item.dueDate > today)).toBe(true)
     expect(tasks.some((item) => item.dueDate === addDaysLocal(today, -6) && item.status === 'completed')).toBe(true)
     expect(computeStats(tasks, today)).toMatchObject({ total: 8, overdue: 1 })
+    expect(tasks.every((item) => item.description === undefined)).toBe(true)
   })
 })
 

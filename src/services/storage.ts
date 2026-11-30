@@ -30,7 +30,7 @@ const toTask = (value: unknown): Task | null => {
   if (typeof record.createdAt !== 'string' || typeof record.updatedAt !== 'string') return null
 
   const status: TaskStatus = record.status
-  return {
+  const task: Task = {
     id: record.id.trim(),
     title: record.title.trim(),
     assignee: record.assignee.trim(),
@@ -39,6 +39,11 @@ const toTask = (value: unknown): Task | null => {
     createdAt: record.createdAt,
     updatedAt: record.updatedAt,
   }
+  if (typeof record.description === 'string') {
+    const description = record.description.trim()
+    if (description) task.description = description
+  }
+  return task
 }
 
 const readRaw = (storage: KeyValueStorage): { raw: string | null; failed: boolean } => {

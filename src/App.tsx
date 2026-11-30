@@ -105,14 +105,13 @@ const App = () => {
         </div>
       ) : null}
 
-      <StatsCards stats={stats} />
+      <StatsCards stats={stats} status={status} onStatusChange={setStatus} />
       <TaskFilters
         assignees={assignees}
         assignee={assignee}
         status={status}
         foundCount={visible.length}
         onAssigneeChange={setAssignee}
-        onStatusChange={setStatus}
         onReset={handleResetFilters}
       />
       <TaskList
