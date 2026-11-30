@@ -1,28 +1,29 @@
 :root {
   color-scheme: light;
-  --bg: #f3f0ea;
+  --bg: #f1f3f4;
   --surface: #ffffff;
-  --surface-muted: #f7f5f1;
-  --ink: #1e2430;
-  --ink-soft: #5e6772;
-  --line: #e4ddd3;
-  --line-strong: #d5cdc2;
-  --accent: #215e59;
-  --accent-strong: #184743;
-  --accent-soft: #e6f2f0;
-  --new-bg: #eef0f3;
-  --new-ink: #4d5662;
-  --progress-bg: #e7f0fb;
-  --progress-ink: #1d4e8f;
+  --surface-muted: #f1f3f4;
+  --ink: #0b375c;
+  --ink-soft: #4d7292;
+  --line: #d2e5f5;
+  --line-strong: #9fbed6;
+  --accent: #0b375c;
+  --accent-strong: #092c4a;
+  --accent-soft: #d2e5f5;
+  --link: #0b375c;
+  --new-bg: #f1f3f4;
+  --new-ink: #4d7292;
+  --progress-bg: #d2e5f5;
+  --progress-ink: #0b375c;
   --done-bg: #e5f6ec;
   --done-ink: #1b7a45;
   --overdue: #b45448;
   --overdue-bg: #fbf1ef;
   --overdue-ink: #8d3d36;
   --overdue-line: #f0d4cf;
-  --shadow: 0 1px 2px rgba(30, 36, 48, 0.04), 0 10px 28px rgba(30, 36, 48, 0.05);
+  --shadow: 0 1px 2px rgba(11, 55, 92, 0.05), 0 10px 28px rgba(11, 55, 92, 0.06);
   --radius: 16px;
-  --font: "Inter Variable", Inter, "Segoe UI", sans-serif;
+  --font: "Inter Variable", Inter, Arial, sans-serif;
   --danger: #9d433c;
 }
 
@@ -65,6 +66,15 @@ h1,
 h2,
 p {
   margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-strong);
 }
 
 #root {

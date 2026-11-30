@@ -12,19 +12,19 @@
   gap: 10px;
   margin-bottom: 16px;
   padding: 12px 14px;
-  background: #fff8f1;
-  border: 1px solid #f0dcc4;
+  background: var(--accent-soft);
+  border: 1px solid var(--line-strong);
   border-radius: 14px;
-  color: #6d4b24;
+  color: var(--ink);
 }
 
 .noticeClose {
   min-height: 34px;
   padding: 0 12px;
   border-radius: 10px;
-  border: 1px solid #e4c9a8;
-  background: #fff;
-  color: #6d4b24;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .footer {
@@ -37,14 +37,14 @@
   padding: 6px 2px;
   border: 0;
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--link);
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .quiet:hover {
-  color: var(--overdue-ink);
+  color: var(--accent-strong);
 }
 
 @media (max-width: 640px) {

@@ -17,10 +17,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 12px 12px 14px;
-  background: #1e2430;
+  background: var(--accent);
   color: #fff;
   border-radius: 14px;
-  box-shadow: 0 12px 30px rgba(30, 36, 48, 0.22);
+  box-shadow: 0 12px 30px rgba(11, 55, 92, 0.22);
   pointer-events: auto;
   animation: toastIn 180ms ease;
 }
